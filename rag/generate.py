@@ -32,6 +32,7 @@ def answer_question(question: str, top_k: int = 3):
     if not question or not question.strip():
         raise ValueError("La pregunta no puede estar vacía.")
 
+    # Gather RAG context before generating the response.
     # 1. Recuperar fragmentos relevantes con el buscador existente.
     results = search(question, top_k=top_k)
 
