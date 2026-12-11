@@ -25,7 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Check out API repository
         uses: actions/checkout@v6
@@ -38,17 +37,12 @@ jobs:
       - name: Validate Python syntax
         run: python -m compileall -q backend rag function_app.py
 
-      - name: Log in to Azure with OIDC
-        uses: azure/login@v3
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
       - name: Deploy Function App
         uses: Azure/functions-action@v1
         with:
           app-name: chathubdixon-api-ueziest2ivag6
           package: .
+          publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
+          sku: flexconsumption
           remote-build: true
           respect-funcignore: true

@@ -91,15 +91,15 @@ The infrastructure is described with Bicep under [`infra/`](./infra).
 
 ### API continuous deployment
 
-The [API deployment workflow](./.github/workflows/deploy-api.yml) deploys changes to `main` that affect the API, RAG code, or runtime dependencies. It uses Azure OIDC and remote builds for the Flex Consumption Function App.
+The [API deployment workflow](./.github/workflows/deploy-api.yml) deploys changes to `main` that affect the API, RAG code, or runtime dependencies. It uses the Function App publish profile and remote builds for the Flex Consumption Function App.
 
-Before the first run, configure these GitHub repository variables:
+Before the first run:
 
-- `AZURE_CLIENT_ID`
-- `AZURE_TENANT_ID`
-- `AZURE_SUBSCRIPTION_ID`
+1. Download the Function App publish profile from the Azure portal.
+2. In GitHub, open **Settings → Secrets and variables → Actions → Secrets**, create a repository secret named `AZURE_FUNCTIONAPP_PUBLISH_PROFILE`, and paste the complete publish profile contents.
+3. Ensure SCM basic authentication is enabled for the Function App; publish-profile deployment requires it.
 
-The client ID must belong to a user-assigned managed identity with a GitHub federated credential for `repo:DixonJafet/ChatHubDixon:ref:refs/heads/main` and the **Website Contributor** role scoped to the Function App. See [Azure Functions GitHub Actions OIDC setup](https://learn.microsoft.com/azure/azure-functions/functions-how-to-github-actions) for setup instructions. The workflow can also be started manually with `workflow_dispatch`.
+The workflow can also be started manually with `workflow_dispatch`. Treat the publish profile as a password: do not commit it or share it in chat. Azure recommends OIDC when available; the publish profile is used here as a simpler alternative.
 
 
 ---
