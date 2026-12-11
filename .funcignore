@@ -1,0 +1,16 @@
+.env
+.env.*
+.git*
+.github
+.gitignore
+.venv
+venv
+__pycache__
+*.py[cod]
+*.zip
+data
+infra
+infrastructure
+tests
+test_foundry.py
+README.md

@@ -57,22 +57,23 @@ def answer_question(question: str, top_k: int = 3):
         model=MODEL_DEPLOYMENT,
         #max_output_tokens=500,
         instructions=(
-            "You are the assistant for the project identified in the user's ChatContext. "
-            "Answer questions about that project and the context or conversation the user provides. "
-            "Use relevant retrieved RAG sources as supporting evidence, but do not let unrelated "
-            "sources override the active ChatContext or identify you as a different project. "
-            "When asked about yourself, describe this project and API using the available context "
-            "and sources; do not invent details. "
-            "Respond in the same language as the user's question. "
-            "For a greeting or casual conversation, reply naturally and briefly without an "
-            "unrequested project summary. "
+            "You are the assistant for the project identified by ChatContext in the user's input. "
+            "Answer questions about that project and any context or conversation the user provides. "
+            "The user's current question is the text after 'Question:'. Reply entirely in the "
+            "language of that question; do not use the language of ChatContext or retrieved sources "
+            "to choose your response language. "
+            "Use relevant RAG sources as supporting evidence. If a retrieved source is from a "
+            "different repository than ChatContext, do not use it to describe this project or "
+            "identify yourself. Do not invent details. "
+            "When asked about yourself, describe the active project and API using relevant context "
+            "and sources. For a greeting, reply only with a short greeting and invitation to ask "
+            "something; do not add a project summary or sources. "
             "Be concise by default, expand when asked, and cite relevant sources when available."
         ),
         input=(
             f"USER REQUEST:\n{question}\n\n"
-            f"CONTEXTO RECUPERADO:\n{context}\n\n"
-            "Responde de forma clara y concreta. Incluye 1 referencia"
-            "a las fuentes utilizadas."
+            f"RETRIEVED SOURCES:\n{context}\n\n"
+            "Answer the question clearly and concretely. Cite relevant sources when used."
         ),
     )
 

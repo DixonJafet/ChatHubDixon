@@ -1,0 +1,54 @@
+name: Deploy ChatHubDixon API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/deploy-api.yml'
+      - 'backend/**'
+      - 'function_app.py'
+      - 'host.json'
+      - 'rag/**'
+      - 'requirements.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chathubdixon-api-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out API repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Validate Python syntax
+        run: python -m compileall -q backend rag function_app.py
+
+      - name: Log in to Azure with OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy Function App
+        uses: Azure/functions-action@v1
+        with:
+          app-name: chathubdixon-api-ueziest2ivag6
+          package: .
+          remote-build: true
+          respect-funcignore: true

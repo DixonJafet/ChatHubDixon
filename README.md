@@ -89,6 +89,19 @@ GITHUB_TOKEN=<optional-github-token>
 
 The infrastructure is described with Bicep under [`infra/`](./infra).
 
+### API continuous deployment
+
+The [API deployment workflow](./.github/workflows/deploy-api.yml) deploys changes to `main` that affect the API, RAG code, or runtime dependencies. It uses Azure OIDC and remote builds for the Flex Consumption Function App.
+
+Before the first run, configure these GitHub repository variables:
+
+- `AZURE_CLIENT_ID`
+- `AZURE_TENANT_ID`
+- `AZURE_SUBSCRIPTION_ID`
+
+The client ID must belong to a user-assigned managed identity with a GitHub federated credential for `repo:DixonJafet/ChatHubDixon:ref:refs/heads/main` and the **Website Contributor** role scoped to the Function App. See [Azure Functions GitHub Actions OIDC setup](https://learn.microsoft.com/azure/azure-functions/functions-how-to-github-actions) for setup instructions. The workflow can also be started manually with `workflow_dispatch`.
+
+
 ---
 
 
