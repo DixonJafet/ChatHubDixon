@@ -132,6 +132,12 @@ resource functionApp 'Microsoft.Web/sites@2024-11-01' = {
       }
     }
     siteConfig: {
+      cors: {
+        allowedOrigins: [
+          'https://dixon-gpt.vercel.app'
+        ]
+        supportCredentials: false
+      }
       appSettings: [
 
         {

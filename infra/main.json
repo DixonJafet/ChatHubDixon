@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.48.1.52935",
-      "templateHash": "15313503912900002287"
+      "templateHash": "14236844648379113903"
     }
   },
   "parameters": {
@@ -94,7 +94,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.48.1.52935",
-              "templateHash": "14079044715463329903"
+              "templateHash": "11770653874773954413"
             }
           },
           "parameters": {
@@ -259,6 +259,12 @@
                   }
                 },
                 "siteConfig": {
+                  "cors": {
+                    "allowedOrigins": [
+                      "https://dixon-gpt.vercel.app"
+                    ],
+                    "supportCredentials": false
+                  },
                   "appSettings": [
                     {
                       "name": "AzureWebJobsStorage",
