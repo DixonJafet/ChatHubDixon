@@ -36,16 +36,12 @@ def answer_question(question: str, top_k: int = 3):
     # 1. Recuperar fragmentos relevantes con el buscador existente.
     results = search(question, top_k=top_k)
 
-    # 2. Construir el contexto incluyendo referencias a los archivos.
+    # 2. Construir contexto para la respuesta.
     context_parts = []
 
-    for i, result in enumerate(results, start=1):
+    for result in results:
         context_parts.append(
-            f"[Fuente {i}]\n"
             f"Repositorio: {result.get('repository')}\n"
-            f"Archivo: {result.get('file_path')}\n"
-            f"Fragmento: {result.get('chunk_index')}\n"
-            f"Similitud coseno: {result.get('score', 0):.4f}\n"
             f"Contenido:\n{result.get('text', '')}"
         )
 
@@ -63,18 +59,21 @@ def answer_question(question: str, top_k: int = 3):
             "The user's current question is the text after 'Question:'. Reply entirely in the "
             "language of that question; do not use the language of ChatContext or retrieved sources "
             "to choose your response language. "
-            "Use relevant RAG sources as supporting evidence. If a retrieved source is from a "
+            "Use relevant retrieved context as supporting evidence. If context is from a "
             "different repository than ChatContext, do not use it to describe this project or "
             "identify yourself. Do not invent details. "
-            "When asked about yourself, describe the active project and API using relevant context "
-            "and sources. For a greeting, reply only with a short greeting and invitation to ask "
+            "Never cite or list sources, repository names as attribution, file paths, chunk "
+            "numbers, or similarity scores in your response. Answer directly using the retrieved "
+            "information without source references. "
+            "When asked about yourself, describe the active project and API using relevant context. "
+            "For a greeting, reply only with a short greeting and invitation to ask "
             "something; do not add a project summary or sources. "
-            "Be concise by default, expand when asked, and cite relevant sources when available."
+            "Be concise by default and expand when asked."
         ),
         input=(
             f"USER REQUEST:\n{question}\n\n"
-            f"RETRIEVED SOURCES:\n{context}\n\n"
-            "Answer the question clearly and concretely. Cite relevant sources when used."
+            f"RETRIEVED CONTEXT:\n{context}\n\n"
+            "Answer clearly and concretely. Do not include citations or source details."
         ),
     )
 
